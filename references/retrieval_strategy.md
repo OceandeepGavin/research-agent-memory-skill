@@ -37,16 +37,23 @@ Treat older ACTIVE, BLOCKED, or TODO entries below that section as historical un
 
 ## Memory and Management Layers
 
-If both memory/ and management/ exist, read memory first, then the smallest necessary management control files.
+When a project uses both memory and project control files, read memory first.
+For control files, use the project's existing `management/` or root-level layout.
 
 Startup order:
 
 1. memory/MEMORY_INDEX.md
 2. memory/STATE.md
 3. memory/TASKS.md
-4. management/PROJECT_TREE.md when route or artifact location is needed
-5. management/PROJECT_STATUS.md when current control status is needed
-6. the current row or section of management/TASK_BOARD.md when task board state is needed
+4. PROJECT_NAVIGATION.md if present
+5. PROJECT_TREE.md for the relevant branch or artifact route
+6. PROJECT_STATUS.md for current control status
+7. Only the current row or section of TASK_BOARD.md
+
+Use the top Current Board in the management task board as well. If current
+records disagree, reconcile using the latest explicit user direction and
+verified evidence. Ask the controller to repair the affected control entries
+before dispatching work based on conflicting status.
 
 Conditional management reads:
 

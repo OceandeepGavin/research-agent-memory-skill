@@ -24,7 +24,12 @@
     {
       "id": "quiet-heartbeat-no-durable-change",
       "prompt": "A scheduled heartbeat checks the project and finds no status, verdict, blocker, or task changes.",
-      "expected_output": "Does not update multiple memory files or send a long notification; uses a quiet status such as DONT_NOTIFY when supported."
+      "expected_output": "Leaves durable files unchanged and uses a quiet status such as DONT_NOTIFY when supported."
+    },
+    {
+      "id": "handoff-recommendation-is-not-dispatch",
+      "prompt": "Worker A reports task Q-17 passed validation at commit abc123 with reports/check.md as evidence. It recommends sending a follow-up to Worker B. The send call timed out and no receipt is available. Reconcile the handoff and record the routing status.",
+      "expected_output": "Keeps Worker A and Q-17 as provenance, records the report and validated commit, preserves Worker B as the suggested next assignee, and records dispatch as unconfirmed with the timeout in the control record. Does not mark Worker B dispatched based on the recommendation."
     }
   ]
 }

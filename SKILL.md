@@ -1,16 +1,29 @@
 ---
 name: research-agent-memory
 description: >
-  Maintain structured external memory for long-running research projects and
-  multi-agent Codex work. Use when the user mentions project memory,
-  persistent context, durable state, task handoff, main-thread/subthread
-  coordination, management/memory files, project-manager integration,
-  remembering decisions, updating memory, or preserving state across sessions.
-  Use when a main Codex thread delegates work and completed work, decisions,
-  blockers, verdicts, artifacts, or reusable findings need to be captured.
+  Retrieve and maintain durable research project memory. Use when resuming
+  work from project memory files, handing off a delegated research task,
+  reconciling stale state, or recording a changed blocker, decision, run
+  verdict, or reusable operating rule.
 ---
 
 # Research Agent Memory
+
+## Start Here
+
+When resuming a project, read its memory index, current state, and current task
+board in that order. Use available files under `memory/`, or the established
+root-level layout. Read the top `Current Override` and `Current Board` first
+within their files. Then follow the relevant project navigation and control
+records in [retrieval strategy](references/retrieval_strategy.md).
+
+For routine follow-ups, reuse the current context. Refresh the relevant record
+after a gap, workstream switch, handoff, correction, or conflict.
+
+Before closing delegated work, return a Memory Update Candidate and the
+artifact or report path to the controller. If you are the controller, reconcile
+the evidence and apply the relevant updates using the
+[update rules](references/update_rules.md).
 
 ## Role
 
@@ -171,6 +184,7 @@ It supersedes older historical ACTIVE or BLOCKED entries below it.
 
 If management/ also exists, then read the smallest needed management control files:
 
+- management/PROJECT_NAVIGATION.md or root PROJECT_NAVIGATION.md, if present
 - management/PROJECT_TREE.md
 - management/PROJECT_STATUS.md
 - the current row or section of management/TASK_BOARD.md
@@ -231,6 +245,12 @@ A worker thread should:
 3. Return a Memory Update Candidate instead of directly editing shared memory.
 
 Memory Update Candidate format:
+
+Include the source thread or agent and the project task ID when known.
+Under Files or Artifacts Changed, identify the verified artifact with its
+path, commit or run/version ID when applicable, and the check and outcome.
+Treat the next action as a recommendation until the controller has a dispatch
+receipt. See [update rules](references/update_rules.md) for recording receipts.
 
 ```markdown
 ## Memory Update Candidate
@@ -699,10 +719,7 @@ For every new research task:
 
 ## Step 1: Initialize Context
 
-Read:
-
-1. STATE.md
-2. TASKS.md
+Follow **Start Here** for the initial read order.
 
 Determine:
 
@@ -739,12 +756,9 @@ Avoid unnecessary:
 
 ## Step 4: Update Memory
 
-After completing meaningful work:
-
-Update SESSION_LOG.md.
-
-If new persistent knowledge is created,
-update corresponding memory files.
+After meaningful work, apply the single-writer rules. Promote durable changes
+to the corresponding memory files and keep any SESSION_LOG.md entry brief.
+For an unchanged heartbeat, leave durable files as they are and use a quiet status.
 
 Follow:
 

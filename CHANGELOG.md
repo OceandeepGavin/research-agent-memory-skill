@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.2.5 - 2026-11-30
+
+- Distinguish handoff provenance, validated artifact identity, recommended next action, and confirmed dispatch.
+
+## v0.2.4 - 2026-11-30
+
+- Align startup reads and delegated task closeout with research-project-manager.
+- Clarify when to refresh context and how to handle unchanged heartbeats.
+
 ## v0.2.3 - 2026-08-12
 
 - Add management/memory two-layer model for projects that use a project-management control plane.
@@ -22,8 +31,8 @@
 Packaging and install documentation fix.
 
 - Add `VERSION`.
-- Add correct `npx skills add OceandeepGavin/research-agent-memory-skill -g -y` install command.
-- Keep the existing memory-index release content from v0.2.0.
+- Add the correct `npx skills add OceandeepGavin/research-agent-memory-skill -g -y` install command.
+- Keep the memory-index release content from v0.2.0.
 
 ## [v0.2.0] - 2026-07-21
 

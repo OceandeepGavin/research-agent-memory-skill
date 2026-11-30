@@ -66,6 +66,23 @@ Use this format:
 
 The main controlling thread should review the candidate, remove duplication, and promote only durable information.
 
+For PM integration, keep provenance and routing distinct within the existing fields:
+
+- **Completed Work** identifies the source thread or agent and project task ID
+  when known. Keep the source identity separate from the next assignee.
+- **Files or Artifacts Changed** gives the path and, when applicable, the
+  checked commit, run ID, or version plus the verification outcome. Label
+  unverified artifacts explicitly.
+- **Remaining Tasks or Blockers** gives the suggested next action and proposed
+  assignee, if known. An integrated handoff or a suggested assignee does not
+  establish that follow-up work was dispatched.
+
+The controller reconciles the handoff with the task-board row. Record an actual
+dispatch in the applicable management record using the target task/thread and
+the observed send result or receipt reference. If there is no confirmed receipt,
+record the observed state, such as pending, failed, or unconfirmed, as applicable.
+In memory, keep a short pointer to that record only when useful.
+
 Do not paste full worker transcripts, raw terminal output, or broad implementation logs into memory.
 
 
@@ -301,7 +318,7 @@ NEXT:
 ARTIFACT:
 ```
 
-If a heartbeat, automatic check, or monitor finds no durable state change, do not update multiple memory files and do not send a long notification.
+If a heartbeat, automatic check, or monitor finds no durable state change, leave durable files as they are.
 Use DONT_NOTIFY or a quiet status when supported by the surrounding system.
 
 

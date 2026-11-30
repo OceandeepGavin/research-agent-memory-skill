@@ -64,7 +64,9 @@
   ## 子线程记忆候选 (Worker Memory Update Candidate)
 
   <!--
-  For delegated work, paste or summarize the worker's Memory Update Candidate here.
+  For delegated work, summarize the source thread/agent, project task ID,
+  verified artifact identity, and recommended next action as applicable.
+  If a dispatch receipt exists, point to its management record.
   Keep only durable information. Do not paste full transcripts or raw logs.
   -->
 

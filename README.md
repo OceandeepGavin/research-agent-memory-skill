@@ -267,6 +267,10 @@ When one Codex task coordinates work across other tasks, use this rule:
 
 Memory Update Candidate:
 
+Include the source and project task ID when known, the verified artifact
+identity, and the suggested next action. The controller records actual
+dispatch from the send receipt in the relevant management record.
+
 ```markdown
 ## Memory Update Candidate
 
@@ -375,7 +379,7 @@ npx skills add OceandeepGavin/research-agent-memory-skill --list
 Current version:
 
 ```
-v0.2.3
+v0.2.5
 ```
 
 Initial release:
